@@ -1,6 +1,14 @@
 # Changelog
 
-This changelog summarizes notable public release changes through version `1.5.20`.
+This changelog summarizes notable public release changes through version `2.1.70`.
+
+## 2.1.70
+
+### Updated
+
+- Updated the browser runtime to Electron `45.6.0`.
+- Updated the bundled Windows FFmpeg and ffprobe tools to `9.1` and yt-dlp to `2026.11.23`.
+- Patched build dependencies by updating cross-spawn to `7.1.2` and tar to `8.1.0`. The npm dependency audit reported no known vulnerabilities after the update.
 
 ## 1.5.20
 
