@@ -1,6 +1,13 @@
 # Changelog
 
-This changelog summarizes notable public release changes through version `2.1.70`.
+This changelog summarizes notable public release changes through version `2.1.85`.
+
+## 2.1.85
+
+### Updated
+
+- Updated to Electron `45.7.0` with Chromium `156.0.8078.129`.
+- Aligned the Chromium fallback and verified the runtime trust manifest.
 
 ## 2.1.70
 
