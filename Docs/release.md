@@ -1,13 +1,13 @@
-# BubblesTheDev Web Browser 2.1.85
+# BubblesTheDev Web Browser 2.2.01
 
-Release documentation for version `2.1.85`.
+Release documentation for version `2.2.01`.
 
-`2.1.85` is a browser runtime maintenance update.
+`2.2.01` is a dependency security update.
 
 ## Highlights
 
-* Updated Electron to `45.7.0`, which bundles Chromium `156.0.8078.129`
-* Updated the Chromium fallback and verified the runtime trust manifest
+* Updated the affected `semver` dependencies to `7.8.6` and `5.7.3` without downgrading Electron Builder
+* The dependency audit reported zero known vulnerabilities after the update
 
 ## Still In Place
 
@@ -50,7 +50,7 @@ Public support contact: support.bubblesthedev.webbrowser@gmail.com.
 
 ## Carried Forward From Earlier 1.3.x Releases
 
-These features remain available in `2.1.85`, but they were introduced in earlier releases:
+These features remain available in `2.2.01`, but they were introduced in earlier releases:
 
 * File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler
 * Privacy Protection Engine, Privacy Request Inspector, local privacy counters, tracking-parameter cleanup, cookie protections, CNAME tracker detection, malicious-request protection, and cryptomining protection
@@ -89,7 +89,7 @@ Subscription Tracker is a local profile tool.
 
 Installer:
 
-`BubblesTheDev Web Browser_Installer_2.1.85.exe`
+`BubblesTheDev Web Browser_Installer_2.2.01.exe`
 
 SHA-256:
 
