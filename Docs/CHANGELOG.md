@@ -1,6 +1,13 @@
 # Changelog
 
-This changelog summarizes notable public release changes through version `2.1.85`.
+This changelog summarizes notable public release changes through version `2.2.01`.
+
+## 2.2.01
+
+### Security
+
+- Updated `semver` to `7.8.6` and `5.7.3` to address a range-parsing denial-of-service advisory.
+- Kept Electron Builder at `26.18.0`. The npm dependency audit reported zero known vulnerabilities after the update.
 
 ## 2.1.85
 
