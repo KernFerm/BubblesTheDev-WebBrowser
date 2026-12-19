@@ -11,7 +11,7 @@ Security fixes are generally provided for the most recent stable release of the 
 
 | Version | Supported |
 | ------- | --------- |
-| **2.2.01** | Yes |
+| **2.3.20** | Yes |
 | Older versions | No |
 
 Users should run the latest available version of the browser to receive the newest security fixes and improvements.
@@ -161,7 +161,7 @@ Public security documentation is intentionally kept high-level. Detailed impleme
 
 ## Dependency And Runtime Verification
 
-Version `2.1.85` keeps the dependency set current and retains website-verification compatibility hardening.
+Version `2.3.20` is a visual update to the browser interface. It does not change the browser's security mechanisms.
 
 The browser also keeps runtime trust-manifest checks for sensitive runtime files, including the main browser runtime and preload surfaces.
 
@@ -173,7 +173,7 @@ npm run security:scan
 
 That scan runs the npm dependency audit plus the local browser security verification checks for runtime hardening, Privacy Protection, end-user utility tools, Subscription Tracker, Subscription Service Catalog, AI/Ollama, installer progress safety, and feedback handling.
 
-Recent static security review also verifies clean for the current source tree. The cleanup included DOM XSS hardening for local browser pages, prototype-pollution-safe privacy rule compilation, safer temporary-file handling for optional Ollama setup helpers, sandboxed pop-out windows, guarded loopback OAuth callbacks, guarded local Ollama loopback access, and private-LAN checks for Send to Device.
+Earlier security hardening work included DOM XSS hardening for local browser pages, prototype-pollution-safe privacy rule compilation, safer temporary-file handling for optional Ollama setup helpers, sandboxed pop-out windows, guarded loopback OAuth callbacks, guarded local Ollama loopback access, and private-LAN checks for Send to Device.
 
 Some features intentionally use local HTTP in limited desktop-browser contexts: OAuth loopback callbacks stay on localhost, Ollama access stays on loopback, and Send to Device is restricted to private same-network destinations. These are not used for normal public web traffic.
 
