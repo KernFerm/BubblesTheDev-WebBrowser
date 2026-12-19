@@ -1,6 +1,44 @@
 # Changelog
 
-This changelog summarizes notable public release changes through version `2.2.01`.
+This changelog summarizes notable public release changes through version `2.3.20`. Version `2.3.20` is an upcoming release that has not been published yet.
+
+## 2.3.20
+
+Upcoming release; not yet published.
+
+### Changed
+
+- Refreshed the browser toolbar and tab strip with a modern visual design. The redesign is implemented entirely as stylesheet additions and does not change browser features, security, privacy, networking, or data handling.
+- Tabs: rounded tab tops, an active-tab accent line, Sleep and Wake controls with icons, and icon-based close buttons.
+- Toolbar: line-style Back, Forward, Reload, and Home icons; a rounded address bar with a focus ring; a compact HOME, PAGE, LOCK, and WARN indicator; a restyled user-agent dropdown and Go button; a compact clock; and Protection and Performance indicators with icons.
+- Refreshed the Graphite theme palette. It does not apply when an accessibility contrast mode or preset is active.
+- Improved responsive toolbar layouts for narrow windows and higher zoom levels, and spacing for left and right vertical-tab layouts.
+- Increased tab close and Sleep or Wake control sizes to at least 24 by 24 pixels and improved close-button contrast.
+- All existing themes and accessibility settings remain available.
+
+### Fixed
+
+- Fixed navigation buttons showing text labels instead of icons during the redesign.
+- Fixed a duplicate new-tab button symbol in Simplified UI and the existing overlap of navigation labels in that mode.
+- Restored text contrast for the page indicator, Sleep and Wake controls, and Ocean theme toolbar text after the redesign.
+
+### Verification
+
+- Browser feature checks passed 17 verification groups when run with line-ending normalization; the unmodified run still fails because of a pre-existing line-ending mismatch in the check.
+- Security checks passed 8 verification groups, and feedback checks passed 12 verification groups.
+- Localization checks still fail on a pre-existing locale manifest hash mismatch.
+- Runtime trust-manifest verification matched 22 of 22 entries.
+- A simulated visual review of 99 layouts increased single-row toolbar layouts from 33 to 83, reduced layouts needing three or four rows from 10 to 3, reduced overlapping controls from 14 to 0, and reduced below-threshold close-button contrast from 87 to 0. This review used simulated rendering and is not a live-application test or an accessibility certification.
+
+### Known Limitations
+
+- Live keyboard focus, hover, and pressed states, Windows high-contrast mode, and native Windows display scaling still need manual verification.
+- The Performance indicator has low text contrast in the Sky and Ocean themes.
+- In Focus mode, the dimmed page title is below the contrast threshold.
+- Back and Forward arrows are not mirrored in right-to-left layouts.
+- Accessibility contrast presets do not fully override the selected theme's colors.
+- Native menus, such as the Tools menu, use operating-system styling.
+- The dimmed Focus mode page title lost a little contrast in this release; it was already below the threshold before.
 
 ## 2.2.01
 
@@ -1346,7 +1384,7 @@ This changelog summarizes notable public release changes through version `2.2.01
 ### Release
 
 - The 1.0.65 Windows installer package name is BubblesTheDev Web Browser_Installer_1.0.65.exe.
-- The installer `ED32325BF17EE6F63B45329275515019654A1AD92235014647125F22B9DBE3FF` after final installer build.
+- SHA-256 of the 1.0.65 installer after the final installer build: `ED32325BF17EE6F63B45329275515019654A1AD92235014647125F22B9DBE3FF`.
 
 ### Notes
 
