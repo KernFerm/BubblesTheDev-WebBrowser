@@ -1,20 +1,85 @@
-# BubblesTheDev Web Browser 2.2.01
+# BubblesTheDev Web Browser 2.3.20
 
-Release documentation for version `2.2.01`.
+Release documentation for version `2.3.20`.
 
-`2.2.01` is a dependency security update.
+**Status:** prepared for release. Version `2.3.20` has not been published yet. The release date, download link, and installer checksum will be provided with the published release.
 
-## Highlights
+`2.3.20` is a visual update to the browser toolbar and tab strip.
 
-* Updated the affected `semver` dependencies to `7.8.6` and `5.7.3` without downgrading Electron Builder
-* The dependency audit reported zero known vulnerabilities after the update
+## Overview
+
+This release updates the look of the browser window with a cleaner, modern desktop design. The redesign is implemented entirely as additions to the browser interface stylesheet.
+
+It does not add new browser functionality and does not change the browser engine, security protections, privacy protections, networking, data handling, keyboard shortcuts, settings, or profiles.
+
+## Improvements
+
+### Tab Strip
+
+* Rounded tab tops, lighter inactive tabs, and an accent line on the active tab
+* Sleep and Wake controls with moon and sun icons
+* Larger tab close buttons with an icon instead of a text label
+* Refreshed new-tab button and slanted Bubbles menu button
+
+### Toolbar
+
+* Line-style Back, Forward, Reload, and Home icons with consistent sizing and a dimmed disabled state
+* Rounded address bar with an accent focus ring
+* Compact HOME, PAGE, LOCK, and WARN page indicator
+* Restyled user-agent dropdown with a chevron
+* Go button restyled in place with an accent tint
+* Compact clock with evenly spaced digits
+* Protection and Performance indicators with shield and gauge icons
+
+### Themes And Layout
+
+* Refreshed Graphite theme palette, which applies only when no accessibility contrast mode or preset is active
+* Toolbar layout that stays on fewer rows in narrow windows and at higher zoom levels
+* Clearer spacing in left and right vertical-tab layouts so controls are not covered by the menu button
+* Tab close buttons and Sleep and Wake controls of at least 24 by 24 pixels
+* New interface transitions are disabled when reduced motion is requested, and forced-colors styling is provided for the new icons
+* All existing themes and accessibility settings remain available
+
+## Visual Corrections Made During The Redesign
+
+* Navigation buttons briefly showed their text labels instead of icons; this was corrected before release
+* Simplified UI showed a duplicate new-tab button symbol and overlapping navigation labels; both were corrected, including the overlap that existed before this release
+* The page indicator, Sleep and Wake controls, and some Ocean theme toolbar text lost contrast after the redesign; their contrast was restored
+
+## Verification
+
+This release was checked with the project's automated checks and a simulated visual review.
+
+* Browser feature checks: 17 verification groups passed when run with line-ending normalization. The unmodified run still fails because of a pre-existing line-ending mismatch in the check.
+* Security checks: 8 verification groups passed
+* Feedback checks: 12 verification groups passed
+* Localization checks still fail on a pre-existing locale manifest hash mismatch that is unrelated to this release
+* Runtime trust-manifest verification: 22 of 22 entries match
+* Simulated visual review of 99 combinations of window size, zoom level, theme, and accessibility mode:
+  * single-row toolbar layouts increased from 33 to 83
+  * layouts needing three or four toolbar rows fell from 10 to 3
+  * layouts with overlapping controls fell from 14 to 0
+  * layouts with below-threshold tab close-button contrast fell from 87 to 0
+  * no tab close or Sleep controls smaller than 24 by 24 pixels remain
+  * no new below-threshold contrast results remain
+
+The visual review used simulated offscreen rendering with approximate contrast sampling. It is not a live-application test, a native Windows display-scaling test, or an accessibility certification.
+
+## Known Limitations
+
+* Live keyboard focus, hover, and pressed states, and Windows high-contrast (forced colors) mode, still need manual verification
+* Native Windows display scaling was not directly tested
+* The Performance indicator has low text contrast in the Sky and Ocean themes (pre-existing)
+* In Focus mode, the dimmed page title is below the contrast threshold. Its contrast decreased slightly in this release but was already below the threshold before
+* Back and Forward arrows are not mirrored in right-to-left layouts (pre-existing)
+* Accessibility contrast presets do not fully override the selected theme's colors (pre-existing)
+* Native operating-system menus, such as the Tools menu, are not styled by the browser
 
 ## Still In Place
 
 * Bubbles Search continues to link to the official Bubbles Browser Android listing with a bundled icon
 * Google Play image compatibility, path-specific privacy filtering, and website verification compatibility remain in place
-* The bundled Windows media tools remain FFmpeg and ffprobe `9.1` and yt-dlp `2026.11.23`
-
+* The bundled Windows media tools remain FFmpeg, ffprobe, and yt-dlp
 * File Converter remains available from Tools > File Converter
 * Universal Media Controls remain available from Tools > Media Controls
 * Per-tab volume controls remain available from the Media Controls panel and tab context menu
@@ -27,19 +92,15 @@ Release documentation for version `2.2.01`.
 * AI Chat remains optional and local-Ollama based when the user enables it
 * Local PDF tools, website apps, link safety, permission indicators, toolbar clock controls, and gaming or streaming performance controls remain available
 
-## What This Release Means
-
-This release keeps the browser runtime current while preserving the existing local-first feature set.
-
 Public support contact: support.bubblesthedev.webbrowser@gmail.com.
 
 ## Upgrade Notes
 
+* The visual refresh does not change saved settings, themes, profiles, or accessibility preferences
 * Standard profiles remain isolated with their own sessions, history, permissions, settings, and restored tabs
 * Guest Mode remains non-persistent
 * Optional profile PIN protection remains available
 * Local AI processing, AI Chat, privacy-safe diagnostics controls, and accessibility preferences continue to work as part of the local-first browser model
-* AI Chat remains optional and local-Ollama based
 * Managed updates continue to use the installer-based update model
 * Disable Hardware Acceleration still requires a browser restart before Chromium GPU acceleration changes
 * Developer Workspace remains a launcher, not a command runner or browser-control bridge
@@ -48,9 +109,9 @@ Public support contact: support.bubblesthedev.webbrowser@gmail.com.
 * Existing OAuth account connections remain protected because sign-in parameters are not stripped by tracking URL cleanup
 * Stronger cookie modes keep targeted authentication compatibility so normal sign-in and OAuth account connections can continue working
 
-## Carried Forward From Earlier 1.3.x Releases
+## Carried Forward From Earlier Releases
 
-These features remain available in `2.2.01`, but they were introduced in earlier releases:
+These features remain available in `2.3.20`, but they were introduced in earlier releases:
 
 * File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler
 * Privacy Protection Engine, Privacy Request Inspector, local privacy counters, tracking-parameter cleanup, cookie protections, CNAME tracker detection, malicious-request protection, and cryptomining protection
@@ -87,9 +148,9 @@ Subscription Tracker is a local profile tool.
 
 ## Package
 
-Installer:
+Installer name defined by the build configuration (the installer has not been built or published yet):
 
-`BubblesTheDev Web Browser_Installer_2.2.01.exe`
+`BubblesTheDev Web Browser_Installer_2.3.20.exe`
 
 SHA-256:
 
@@ -97,6 +158,7 @@ Published separately with the final release artifact.
 
 ## Privacy And Security Notes
 
+* The 2.3.20 visual refresh does not change how the browser stores, processes, or sends data
 * No built-in telemetry or analytics services are part of the normal browser runtime
 * Privacy Protection Engine statistics are local aggregate counters, not a remote browsing-history feed
 * Diagnostics can remain local unless the user explicitly exports them or enables privacy-safe reporting
