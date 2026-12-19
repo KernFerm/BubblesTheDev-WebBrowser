@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-This document explains the high-level runtime shape of BubblesTheDev Web Browser version `2.2.01`.
+This document explains the high-level runtime shape of BubblesTheDev Web Browser version `2.3.20`.
 
 ## Design Goals
 
@@ -88,7 +88,7 @@ Privacy & Security also includes Reset Privacy Protection Settings. That action 
 
 ## Profile Architecture
 
-Version `1.3.005` keeps the broader browser profile system while keeping the browser local-first.
+The browser keeps a broad local-first profile system.
 
 The current profile runtime includes:
 
@@ -112,7 +112,7 @@ Profile-scoped browser feature state includes vertical-tab layout, tab groups, s
 
 ## End-User Utility Tools
 
-Version `2.2.01` includes five browser-owned utility tools: File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler.
+The browser includes five browser-owned utility tools: File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler.
 
 File Converter uses trusted OS file and folder pickers. The renderer receives selected file summaries and invokes bounded conversions through narrow IPC. For mixed batches, the UI exposes only output formats shared by every supported selected file. Supported local adapters handle common image, text, markup, XML, YAML, RTF, CSV, TSV, DOCX text-extraction, ODT text-extraction, XLSX text/table extraction, ODS text/table extraction, and ZIP/TAR/TGZ/GZIP archive manifest conversions directly. Audio/video and additional image output conversion uses the bundled local ffmpeg binary when it is available, including user-controlled bitrate, sample rate, audio channels, frame rate, scale, and rotation options where applicable. Conversion jobs expose queued, converting, completed, failed, and cancelled progress through trusted browser IPC, and completed results can be revealed with a narrow file-manager `Show File` IPC action. Original files are not overwritten by default, active conversion jobs are capped, generated outputs are verified to remain inside the selected output folder, metadata removal is described as best effort where supported, unsafe archive entry paths are rejected, archive contents are not extracted or executed, and unsupported file types show a clear unsupported message.
 
@@ -140,7 +140,7 @@ Privacy-list updates use chunked async parsing for maintained lists, then compil
 
 ## Developer Workspace Architecture
 
-Version `1.2.500` added Developer Workspace as a browser-owned launcher for supported external developer applications and developer websites.
+Developer Workspace, introduced in version `1.2.500`, is a browser-owned launcher for supported external developer applications and developer websites.
 
 Developer Workspace is intentionally a launcher, not a privileged integration bridge. It can detect a bounded allowlist of supported developer applications through known installation paths, safe PATH checks, and user-added custom executable paths. It does not scan the user's entire drive and does not expose application detection results to websites.
 
@@ -150,7 +150,7 @@ The only file or folder paths passed to an external app are paths the user expli
 
 Developer website shortcuts open through the browser's existing tab, Split View, and pop-out browser-window mechanisms. These websites remain ordinary web content and do not receive Node.js, Electron, Developer Workspace IPC, or local filesystem privileges.
 
-Version `1.3.001` extends Developer Workspace with Virtual Machine Center, a browser-owned beginner guide for VMware Workstation Pro and Linux ISO setup. VMware remains an external Windows application launched only after explicit user action. Ubuntu and Linux Lite run only inside VMware, not inside the browser.
+Since version `1.3.001`, Developer Workspace also includes Virtual Machine Center, a browser-owned beginner guide for VMware Workstation Pro and Linux ISO setup. VMware remains an external Windows application launched only after explicit user action. Ubuntu and Linux Lite run only inside VMware, not inside the browser.
 
 The VM Center data is static bundled guide configuration for the approved VMware/Broadcom, Ubuntu, and Linux Lite links. Host architecture and basic local resources are read locally only to help the user choose an ISO. ISO hash calculation is limited to a user-selected `.iso` file from a trusted file picker, blocks protected browser paths, and returns only metadata and a SHA-256 hash.
 
@@ -181,7 +181,7 @@ The current import behavior includes:
 
 ## Local AI Architecture
 
-Version `1.3.001` keeps the local AI layer on-device by default while carrying forward the broader accessibility, startup, installer, media-tool, multilingual, and newer profile-system refinements from the earlier releases.
+The local AI layer stays on-device by default.
 
 AI Chat is a dedicated local chat surface rather than a cloud assistant. It can run in its own browser panel or a pop-out AI Chat window and talks to approved local Ollama models through the local loopback service only.
 
@@ -218,7 +218,7 @@ The current session health system:
 
 Diagnostics are generated locally.
 
-Version `1.3.001` includes:
+Diagnostics and related features include:
 
 * manual encrypted diagnostics export
 * an `AI & Diagnostics` panel
@@ -234,7 +234,7 @@ Version `1.3.001` includes:
 
 ## Accessibility Model
 
-Version `1.3.001` also keeps the expanded browser accessibility layer.
+The browser includes an expanded accessibility layer.
 
 The current accessibility runtime includes:
 
@@ -244,9 +244,21 @@ The current accessibility runtime includes:
 * `Focus mode` and `Simplified browser UI` support for lower visual noise and easier control use
 * accessibility page helpers that avoid running reading and selection tools on unsupported or internal pages
 
+These features are not a claim of conformance with any accessibility standard. Version `2.3.20` refreshes the interface design and keeps all existing accessibility settings; known visual limitations are listed in the release documentation.
+
+## Interface And Theme Architecture
+
+The browser window interface, including the tab strip, toolbar, address bar, and status indicators, is rendered by the trusted browser renderer from a local page and stylesheet. Web pages are displayed in separate browser views and cannot style or script this interface.
+
+Themes are applied as CSS custom properties. Accessibility settings such as contrast modes and presets, large controls, simplified UI, focus mode, readable fonts, reduced motion, and right-to-left layouts are applied as attributes on the interface document and adjust the same stylesheet.
+
+Version `2.3.20` adds a visual modernization layer to that stylesheet: shared design values for spacing, corner radius, control height, and motion; icon masks for navigation and tab controls; and responsive layout rules for narrow windows and vertical tabs. The refreshed Graphite palette is defined in the stylesheet and applies only when no accessibility contrast mode or preset is active. The new transitions are disabled when reduced motion is requested, and forced-colors styling is provided for the new icons.
+
+The modernization changes presentation only. It does not change the main process, preload bridges, IPC, or browser runtime logic.
+
 ## Localization Architecture
 
-Version `1.3.001` keeps the centralized localization manager in the main process and routes newer browser UI strings through that same protected pipeline.
+The browser keeps a centralized localization manager in the main process and routes newer browser UI strings through that same protected pipeline.
 
 The localization runtime now includes:
 
@@ -268,8 +280,7 @@ The browser detects preferred system locales from Electron and Chromium APIs, re
 
 The current multilingual foundation now carries:
 
-* `679` supported locale packs
-* `453` base language families
+* hundreds of supported locale packs across many base language families
 * inheritance-first locale growth so new language or regional entries can reuse trusted local bundles instead of duplicating full translation trees
 * refreshed locale-module coverage across the shipped `locales` folders so the current interface packs are fully translated at the module level
 
@@ -301,7 +312,7 @@ Current security-sensitive runtime characteristics include:
 
 ## Ad And Tracker Blocking Model
 
-Version `1.3.001` keeps the expanded built-in blocker while keeping it local and lightweight.
+The built-in blocker stays local and lightweight.
 
 The blocker currently uses:
 
@@ -312,11 +323,11 @@ The blocker currently uses:
 * renderer-side cosmetic rules for obvious ad containers and blocked banner shells
 * local per-tab and global blocked-request counters
 
-The browser does not download remote filter lists or send visited URLs to a blocking service. Rule matching happens locally inside the browser runtime.
+Rule matching happens locally inside the browser runtime, and visited URLs are not sent to a blocking service. Maintained filter lists can be downloaded and validated by the Privacy Protection Engine, as described above.
 
 ## Canvas Fingerprint Protection
 
-Version `1.3.001` includes local Canvas fingerprint protection with Strict, Balanced, and Off modes in Privacy & Security. Strict is the default for new users, and users can relax the mode if a canvas-heavy or media-heavy site needs compatibility.
+The browser includes local Canvas fingerprint protection with Strict, Balanced, and Off modes in Privacy & Security. Strict is the default for new users, and users can relax the mode if a canvas-heavy or media-heavy site needs compatibility.
 
 The protection is applied per document in the browser page preload and wraps Canvas readout methods such as `toDataURL`, `toBlob`, and `getImageData`. Balanced mode keeps normal drawing behavior intact while changing small readout samples per browser session. Strict mode changes more readout samples for stronger testing coverage and may affect canvas-heavy sites such as image editors, games, or design tools. Security verification pages can temporarily use native Canvas behavior through a narrow compatibility path, and the selected protection mode is restored for the destination page after verification.
 
@@ -328,13 +339,13 @@ WebGL fingerprint protection is installed through the same browser-view preload 
 
 ## Memory Pressure Behavior
 
-Version `1.3.001` keeps the lower default memory pressure target so inactive background tabs are put to sleep before the browser approaches heavier working set usage. Browser-owned search, suggestion, localization, and session caches are kept smaller or trimmed under pressure.
+The browser uses a lower default memory pressure target so inactive background tabs are put to sleep before the browser approaches heavier working set usage. Browser-owned search, suggestion, localization, and session caches are kept smaller or trimmed under pressure.
 
 This does not eliminate Chromium's normal per-tab memory cost. Active pages, video, WebGL/WebGPU pages, extensions, and multiple renderer processes can still use substantial memory while they are live.
 
 ## Hardware Acceleration Control
 
-Version `1.3.001` keeps the user-facing Disable Hardware Acceleration setting in the Performance panel. The setting is stored with the browser's performance settings and is applied during the next app startup before browser windows are created.
+The browser keeps a user-facing Disable Hardware Acceleration setting in the Performance panel. The setting is stored with the browser's performance settings and is applied during the next app startup before browser windows are created.
 
 The Performance panel reports whether hardware acceleration is enabled or disabled for the current launch and shows a restart-required message when the saved setting has changed but has not taken effect yet. The browser also includes a dedicated Restart Browser action for that pending state. This is separate from Lower GPU Usage Mode, which remains a live performance policy for frame-rate and background activity reduction.
 
@@ -365,7 +376,7 @@ Current local-first characteristics include:
 
 ## Startup And Update Coordination
 
-Version `1.3.001` also keeps the runtime shape where the main window can open sooner while slower background work continues after launch.
+The main window can open sooner while slower background work continues after launch.
 
 Current startup and update characteristics include:
 
