@@ -4,11 +4,13 @@ This document explains the privacy, security, transparency, and user-control pri
 
 This document is informational only and does not replace legal advice.
 
+It is not a claim of compliance with the laws of any particular country. Legal rights depend on where the user lives and on who processes the data. Statements about applicable law should be confirmed by qualified legal review.
+
 Public support contact: support.bubblesthedev.webbrowser@gmail.com.
 
 ## Current Documentation Target
 
-This document is aligned with the current public BubblesTheDev Web Browser documentation for version `2.2.01`.
+This document is aligned with the current public BubblesTheDev Web Browser documentation for version `2.3.20`, an upcoming release.
 
 Security fixes are generally provided for the most recent stable release of the browser. Older versions are not supported for current security fixes.
 
@@ -20,28 +22,25 @@ It is designed for users who want clearer control, privacy-focused defaults, loc
 
 The browser is not a social media platform, marketplace, app store, cloud storage provider, advertising network, government identity service, or public content-hosting service.
 
-## Core User Rights Supported By The Browser
+## Design Commitments
 
-The browser is designed around user-first principles such as:
+These are voluntary design commitments of the browser. They are not legal rights, and they do not replace rights that may apply under local law.
 
-* the right to privacy
-* the right to transparency
-* the right to control local browser data
-* the right to understand update behavior
-* the right to manage site permissions
-* the right to use the browser without built-in behavioral analytics
-* the right to use the browser without built-in advertising profiles
-* the right to local ad and tracker blocking behavior that does not require remote URL-scanning telemetry
-* the right to profile-local privacy counters and temporary private-window privacy controls
-* the right to strict-by-default local fingerprinting protection that can be relaxed for site compatibility
-* the right to local-first features where possible
-* the right to understand diagnostics behavior
-* the right to understand local AI behavior
-* the right to understand local Developer Workspace behavior
-* the right to understand local Virtual Machine Center behavior
-* the right to understand local utility tools such as File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler
-* the right to send product feedback from trusted browser UI with `Ctrl+Shift+F`
-* the right to accessibility-focused improvements
+* privacy-focused defaults
+* transparency about browser behavior
+* user control over local browser data
+* clear update behavior
+* user-managed site permissions
+* no built-in behavioral analytics
+* no built-in advertising profiles
+* local ad and tracker blocking without remote URL-scanning telemetry
+* profile-local privacy counters and temporary private-window privacy controls
+* strict-by-default local fingerprinting protection that can be relaxed for site compatibility
+* local-first features where possible
+* documented diagnostics, local AI, Developer Workspace, and Virtual Machine Center behavior
+* documented local utility tools such as File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler
+* product feedback from trusted browser UI, including the `Ctrl+Shift+F` shortcut
+* accessibility-focused improvements
 
 ## Local-First Design
 
@@ -76,7 +75,7 @@ Where stronger system-backed protection is available, the browser uses it. Saved
 
 ## Fingerprinting Protection
 
-Version `2.1.85` defaults to Strict Canvas and JavaScript fingerprinting protection. These protections reduce high-entropy browser surfaces locally and can be changed to Balanced or Off by the user for site compatibility.
+The browser defaults to Strict Canvas and JavaScript fingerprinting protection. These protections reduce high-entropy browser surfaces locally and can be changed to Balanced or Off by the user for site compatibility.
 
 The browser does not upload canvas images, page contents, visited URLs, browsing history, or fingerprint values to a remote fingerprinting service.
 
@@ -182,6 +181,8 @@ Current public documentation includes support for features such as:
 * simplified browsing options
 * reduced-motion and high-contrast support
 * persistent local accessibility preferences
+
+These features are not a claim of conformance with any accessibility standard. Version `2.3.20` refreshes the interface design and keeps all existing accessibility settings; known visual limitations are listed in the release documentation.
 
 ## User Control
 
