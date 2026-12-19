@@ -4,11 +4,13 @@ This document explains how BubblesTheDev Web Browser is designed to support priv
 
 This document is informational only and does not replace legal advice.
 
+It is not a certification or a claim of compliance with the GDPR, the European Accessibility Act, the Digital Services Act, or any other law. Statements about applicable law should be confirmed by qualified legal review.
+
 Public support contact: support.bubblesthedev.webbrowser@gmail.com.
 
 ## Current Documentation Target
 
-This document is aligned with the current public BubblesTheDev Web Browser documentation for version `2.2.01`.
+This document is aligned with the current public BubblesTheDev Web Browser documentation for version `2.3.20`, an upcoming release.
 
 Security fixes are generally provided for the most recent stable release of the browser. Older versions are not supported for current security fixes.
 
@@ -34,9 +36,9 @@ The browser is designed around:
 * local utility tools such as File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler
 * browser-owned feedback controls, including the `Ctrl+Shift+F` Send Feedback shortcut
 
-## EU Digital Rights Principles
+## Design Principles
 
-The browser is designed to support user-first principles such as:
+The browser's voluntary design principles include:
 
 * privacy
 * transparency
@@ -66,9 +68,11 @@ Depending on the situation, those rights may include:
 
 The browser is designed to reduce the amount of personal data processed by the browser project itself by keeping ordinary browser data local by default.
 
+Ordinary browser data is stored on the user's device, where the user can review and delete it with browser controls. Websites and other third-party services process data under their own policies.
+
 ## Fingerprinting Protection
 
-Version `2.1.85` defaults to Strict Canvas and JavaScript fingerprinting protection. These protections reduce high-entropy browser surfaces locally and can be relaxed to Balanced or Off by the user for site compatibility.
+The browser defaults to Strict Canvas and JavaScript fingerprinting protection. These protections reduce high-entropy browser surfaces locally and can be relaxed to Balanced or Off by the user for site compatibility.
 
 The browser does not upload canvas images, page contents, visited URLs, browsing history, or fingerprint values to a remote fingerprinting service.
 
@@ -197,6 +201,8 @@ Current public documentation includes support for features such as:
 * simplified browsing options
 * reduced-motion and high-contrast support
 * persistent local accessibility preferences
+
+These features are not a claim of conformance with any accessibility standard. Version `2.3.20` refreshes the interface design and keeps all existing accessibility settings; known visual limitations are listed in the release documentation.
 
 ## Automated Decision-Making And Profiling
 
