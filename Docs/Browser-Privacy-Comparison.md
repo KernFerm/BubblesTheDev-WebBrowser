@@ -4,7 +4,7 @@
 
 This document gives a high-level privacy comparison between BubblesTheDev Web Browser and other mainstream browsers. It is intentionally broad and user-facing.
 
-This document reflects the current privacy posture of BubblesTheDev Web Browser version `2.2.01`.
+This document reflects the current privacy posture of BubblesTheDev Web Browser version `2.3.20`. Version `2.3.20` changes the browser's visual design only and does not change its privacy behavior.
 
 The goal is accuracy, not marketing language. The browser does not include built-in telemetry, analytics SDKs, cloud sync, or a fully silent hidden always-on auto-updater client. It still makes normal network requests when the user browses the web, searches, signs into websites, uses supported authentication flows, or downloads files.
 
@@ -21,7 +21,7 @@ Related project documents:
 
 ## High-Level Comparison
 
-This table is intentionally high-level. Mainstream browsers change over time, and the non-Bubbles columns should be read as broad summaries rather than legal or vendor-authoritative claims.
+This table is intentionally high-level. Mainstream browsers change over time, and the non-Bubbles columns should be read as broad summaries rather than legal or vendor-authoritative claims. The non-Bubbles entries have not been re-verified for this documentation update and should be checked against each vendor's current documentation before being relied on.
 
 | Capability | BubblesTheDev Web Browser | Google Chrome | Microsoft Edge | Brave | Firefox | Safari | Opera | Vivaldi |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ This table is intentionally high-level. Mainstream browsers change over time, an
 | Built-in home / browser surface | Built-in `bubbles://home` page | New Tab / Google surfaces | Edge new tab and Microsoft surfaces | Brave new tab surfaces | Firefox new tab surfaces | Safari start page | Opera start page | Vivaldi start page |
 | Task / process visibility | Built-in Task Manager and runtime surfaces | Chrome Task Manager | Edge Browser Task Manager | No equivalent documented here | Firefox Task Manager / `about:processes` | No comparable built-in task manager documented here | No comparable built-in task manager documented here | No comparable built-in task manager documented here |
 | Local-first browser data | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Built-in telemetry by default | No | Yes | Yes | Limited | Limited | Limited | Limited | Limited |
+| Built-in telemetry by default | No built-in telemetry; optional reporting features run only when the user enables them | Varies; see vendor privacy documentation | Varies; see vendor privacy documentation | Varies; see vendor privacy documentation | Varies; see vendor privacy documentation | Varies; see vendor privacy documentation | Varies; see vendor privacy documentation | Varies; see vendor privacy documentation |
 | Built-in ad / tracker controls | Built-in local Privacy Protection Engine with ad blocking, tracker blocking, tracker classification, tracking-cookie stripping, CNAME alias learning, tracking URL parameter cleanup, bootstrap entities, profile-local counters, temporary Guest/Incognito site controls, custom rules, site exceptions, and maintained filter-source metadata | Ad Privacy controls, not a built-in blocker | Tracking Prevention | Brave Shields | Enhanced Tracking Protection | Privacy Report and cross-site tracking protections | Built-in Ad Blocker and Tracker blocker | Built-in Tracker and Ad Blocker |
 | Tracking URL parameter cleanup | Removes known tracking parameters locally while preserving OAuth and sign-in parameters | URL cleanup behavior varies by setting/extension | URL cleanup behavior varies by setting/extension | Shields may remove some tracking parameters | Enhanced Tracking Protection and extensions vary | Platform/browser behavior varies | Browser privacy features vary | Browser privacy features vary |
 | Local tracker entity reporting | Site Privacy Report can show current-tab local-only tracker domains, known companies/entities, categories, matched rules, and source attribution where available | No direct equivalent documented here | No direct equivalent documented here | Brave Shields reporting varies | Firefox protections/reporting vary | Privacy Report behavior varies | Browser privacy reporting varies | Browser privacy reporting varies |
@@ -171,7 +171,7 @@ Some browser features involve additional local handling:
 
 ## Summary
 
-BubblesTheDev Web Browser aims for a privacy posture that is local-first, user-controlled, and more explicit than many mainstream browser defaults.
+BubblesTheDev Web Browser is designed for a privacy posture that is local-first and user-controlled, with documented behavior for its built-in features.
 
 In practical terms, that means:
 
