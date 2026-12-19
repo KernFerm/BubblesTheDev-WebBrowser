@@ -1,10 +1,12 @@
 # Data Collection and Privacy Notice
 
-This notice explains the current privacy posture of BubblesTheDev Web Browser version `2.2.01`.
+This notice explains the current privacy posture of BubblesTheDev Web Browser version `2.3.20`.
 
 BubblesTheDev Web Browser is designed to keep ordinary browser data local to the user's device unless the user chooses to browse websites, use search providers, download files, export diagnostics, or enable optional privacy-safe reporting features where supported.
 
 The application does not include built-in telemetry, analytics SDKs, cloud sync, or a fully silent hidden always-on auto-update client as part of ordinary browser use.
+
+Version `2.3.20` is a visual update to the browser interface. It does not change what data the browser stores, processes, or sends.
 
 Where the browser bundle includes a trusted-root certificate for browser-controlled protections, the installer can check whether that same certificate is already present in the current user's trusted-root store before asking Windows to install it again.
 
@@ -177,7 +179,7 @@ Introduced for version `1.3.005`, Subscription Tracker stores manual recurring-s
 
 ## Fingerprinting Protection
 
-Version `1.3.001` defaults to Strict Canvas and JavaScript fingerprinting protection. These protections reduce local browser surfaces such as Canvas readouts, Client Hints, Battery Status, Network Information, Web Bluetooth, WebGPU, WebUSB, Web Serial, WebHID, WebXR, plugins, speech voices, Web Audio, and ad-auction APIs where possible.
+The browser defaults to Strict Canvas and JavaScript fingerprinting protection. These protections reduce local browser surfaces such as Canvas readouts, Client Hints, Battery Status, Network Information, Web Bluetooth, WebGPU, WebUSB, Web Serial, WebHID, WebXR, plugins, speech voices, Web Audio, and ad-auction APIs where possible.
 
 Fingerprinting protection runs locally in the browser and is not designed to upload canvas images, WebGL renderer details, page contents, visited URLs, browsing history, or fingerprint values to a remote service. Users can switch to Balanced or Off in Privacy & Security if a site needs more compatibility.
 
@@ -197,6 +199,11 @@ Outbound network traffic can still occur when the user:
 * checks for or downloads updates where that feature is available
 * uses Local Send to Device on the same Wi-Fi or local network
 * enables Secure DNS, which routes DNS lookups through the selected DNS-over-HTTPS provider where supported
+* updates maintained privacy filter lists from approved sources
+* enables optional privacy-safe diagnostic or severe-event reporting
+* uses optional AI Internet Search, if the user enables it and approves a query
+* chooses to install optional Ollama setup from its official source
+* runs optional Gmail discovery in Subscription Tracker after separate consent
 
 This network activity is part of normal browser use and should not be confused with built-in telemetry.
 
@@ -214,7 +221,7 @@ Installed update flows are intended to preserve ordinary browser data during nor
 
 Current update behavior includes an extra local save pass before a managed update install closes the browser, including normal browser-state persistence, sign-in data persistence, profile restore-point capture, and browser-session storage flush attempts.
 
-The shipped browser application is also no longer expected to carry a shared client update secret in its public configuration files just to let normal installed users check for updates.
+Normal installed browser clients can check for updates without update credentials in their configuration.
 
 ## Streaming, Music, And AI Features
 
