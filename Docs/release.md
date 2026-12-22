@@ -1,16 +1,21 @@
-# BubblesTheDev Web Browser 2.3.20
+# BubblesTheDev Web Browser 2.3.24
 
-Release documentation for version `2.3.20`.
+Release documentation for version `2.3.24`.
 
-**Status:** prepared for release. Version `2.3.20` has not been published yet. The release date, download link, and installer checksum will be provided with the published release.
+See the published release for its download link and installer checksum.
 
-`2.3.20` is a visual update to the browser toolbar and tab strip.
+`2.3.24` includes the refreshed toolbar and tab strip and a security fix for a build dependency.
 
 ## Overview
 
 This release updates the look of the browser window with a cleaner, modern desktop design. The redesign is implemented entirely as additions to the browser interface stylesheet.
 
-It does not add new browser functionality and does not change the browser engine, security protections, privacy protections, networking, data handling, keyboard shortcuts, settings, or profiles.
+The interface refresh does not change browser features, privacy protections, networking, data handling, keyboard shortcuts, settings, or profiles.
+
+## Build Dependency Security
+
+* Updated `plist` to `5.2.2` to address `GHSA-rwwr-mcmf-whxp`, without downgrading Electron Builder
+* After the dependency update, npm audit reported zero known vulnerabilities; XML and binary plist smoke tests passed
 
 ## Improvements
 
@@ -48,7 +53,7 @@ It does not add new browser functionality and does not change the browser engine
 
 ## Verification
 
-This release was checked with the project's automated checks and a simulated visual review.
+The interface refresh was checked with the project's automated checks and a simulated visual review. The results below describe those UI checks, not a full installer test of `2.3.24`.
 
 * Browser feature checks: 17 verification groups passed when run with line-ending normalization. The unmodified run still fails because of a pre-existing line-ending mismatch in the check.
 * Security checks: 8 verification groups passed
@@ -111,7 +116,7 @@ Public support contact: support.bubblesthedev.webbrowser@gmail.com.
 
 ## Carried Forward From Earlier Releases
 
-These features remain available in `2.3.20`, but they were introduced in earlier releases:
+These features remain available in `2.3.24`, but they were introduced in earlier releases:
 
 * File Converter, Universal Media Controls, Clipboard History, Per-Tab Volume Mixer, and Download Scheduler
 * Privacy Protection Engine, Privacy Request Inspector, local privacy counters, tracking-parameter cleanup, cookie protections, CNAME tracker detection, malicious-request protection, and cryptomining protection
@@ -148,9 +153,9 @@ Subscription Tracker is a local profile tool.
 
 ## Package
 
-Installer name defined by the build configuration (the installer has not been built or published yet):
+Installer name defined by the build configuration:
 
-`BubblesTheDev Web Browser_Installer_2.3.20.exe`
+`BubblesTheDev Web Browser_Installer_2.3.24.exe`
 
 SHA-256:
 
@@ -158,7 +163,7 @@ Published separately with the final release artifact.
 
 ## Privacy And Security Notes
 
-* The 2.3.20 visual refresh does not change how the browser stores, processes, or sends data
+* The 2.3.24 visual refresh does not change how the browser stores, processes, or sends data
 * No built-in telemetry or analytics services are part of the normal browser runtime
 * Privacy Protection Engine statistics are local aggregate counters, not a remote browsing-history feed
 * Diagnostics can remain local unless the user explicitly exports them or enables privacy-safe reporting
