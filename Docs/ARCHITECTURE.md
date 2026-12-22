@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-This document explains the high-level runtime shape of BubblesTheDev Web Browser version `2.3.20`.
+This document explains the high-level runtime shape of BubblesTheDev Web Browser version `2.3.24`.
 
 ## Design Goals
 
@@ -244,7 +244,7 @@ The current accessibility runtime includes:
 * `Focus mode` and `Simplified browser UI` support for lower visual noise and easier control use
 * accessibility page helpers that avoid running reading and selection tools on unsupported or internal pages
 
-These features are not a claim of conformance with any accessibility standard. Version `2.3.20` refreshes the interface design and keeps all existing accessibility settings; known visual limitations are listed in the release documentation.
+These features are not a claim of conformance with any accessibility standard. Version `2.3.24` refreshes the interface design and keeps all existing accessibility settings; known visual limitations are listed in the release documentation.
 
 ## Interface And Theme Architecture
 
@@ -252,7 +252,7 @@ The browser window interface, including the tab strip, toolbar, address bar, and
 
 Themes are applied as CSS custom properties. Accessibility settings such as contrast modes and presets, large controls, simplified UI, focus mode, readable fonts, reduced motion, and right-to-left layouts are applied as attributes on the interface document and adjust the same stylesheet.
 
-Version `2.3.20` adds a visual modernization layer to that stylesheet: shared design values for spacing, corner radius, control height, and motion; icon masks for navigation and tab controls; and responsive layout rules for narrow windows and vertical tabs. The refreshed Graphite palette is defined in the stylesheet and applies only when no accessibility contrast mode or preset is active. The new transitions are disabled when reduced motion is requested, and forced-colors styling is provided for the new icons.
+Version `2.3.24` adds a visual modernization layer to that stylesheet: shared design values for spacing, corner radius, control height, and motion; icon masks for navigation and tab controls; and responsive layout rules for narrow windows and vertical tabs. The refreshed Graphite palette is defined in the stylesheet and applies only when no accessibility contrast mode or preset is active. The new transitions are disabled when reduced motion is requested, and forced-colors styling is provided for the new icons.
 
 The modernization changes presentation only. It does not change the main process, preload bridges, IPC, or browser runtime logic.
 
