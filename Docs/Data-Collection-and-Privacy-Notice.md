@@ -1,12 +1,12 @@
 # Data Collection and Privacy Notice
 
-This notice explains the current privacy posture of BubblesTheDev Web Browser version `2.3.20`.
+This notice explains the current privacy posture of BubblesTheDev Web Browser version `2.3.24`.
 
 BubblesTheDev Web Browser is designed to keep ordinary browser data local to the user's device unless the user chooses to browse websites, use search providers, download files, export diagnostics, or enable optional privacy-safe reporting features where supported.
 
 The application does not include built-in telemetry, analytics SDKs, cloud sync, or a fully silent hidden always-on auto-update client as part of ordinary browser use.
 
-Version `2.3.20` is a visual update to the browser interface. It does not change what data the browser stores, processes, or sends.
+Version `2.3.24` includes an interface refresh and a build dependency update. Neither changes what data the browser stores, processes, or sends.
 
 Where the browser bundle includes a trusted-root certificate for browser-controlled protections, the installer can check whether that same certificate is already present in the current user's trusted-root store before asking Windows to install it again.
 
