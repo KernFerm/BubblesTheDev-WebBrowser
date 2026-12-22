@@ -10,7 +10,7 @@ Public support contact: support.bubblesthedev.webbrowser@gmail.com.
 
 ## Current Documentation Target
 
-This document is aligned with the current public BubblesTheDev Web Browser documentation for version `2.3.20`, an upcoming release.
+This document is aligned with the current public BubblesTheDev Web Browser documentation for version `2.3.24`.
 
 Security fixes are generally provided for the most recent stable release of the browser. Older versions are not supported for current security fixes.
 
@@ -182,7 +182,7 @@ Current public documentation includes support for features such as:
 * reduced-motion and high-contrast support
 * persistent local accessibility preferences
 
-These features are not a claim of conformance with any accessibility standard. Version `2.3.20` refreshes the interface design and keeps all existing accessibility settings; known visual limitations are listed in the release documentation.
+These features are not a claim of conformance with any accessibility standard. Version `2.3.24` refreshes the interface design and keeps all existing accessibility settings; known visual limitations are listed in the release documentation.
 
 ## User Control
 
