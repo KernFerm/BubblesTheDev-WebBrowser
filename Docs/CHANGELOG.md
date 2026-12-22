@@ -1,10 +1,21 @@
 # Changelog
 
-This changelog summarizes notable public release changes through version `2.3.20`. Version `2.3.20` is an upcoming release that has not been published yet.
+This changelog summarizes notable release changes through version `2.3.24`.
+
+## 2.3.24
+
+### Security
+
+- Updated the `plist` build dependency to `5.2.2` to address `GHSA-rwwr-mcmf-whxp` without downgrading Electron Builder.
+- A fresh npm audit after the dependency update reported zero known vulnerabilities.
+
+### Included
+
+- Includes the toolbar, tab strip, and Graphite theme refresh documented in the `2.3.20` draft below.
 
 ## 2.3.20
 
-Upcoming release; not yet published.
+Draft release notes for the visual refresh carried into `2.3.24`.
 
 ### Changed
 
