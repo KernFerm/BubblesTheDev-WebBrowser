@@ -11,7 +11,7 @@ Security fixes are generally provided for the most recent stable release of the 
 
 | Version | Supported |
 | ------- | --------- |
-| **2.3.20** | Yes |
+| **2.3.24** | Yes |
 | Older versions | No |
 
 Users should run the latest available version of the browser to receive the newest security fixes and improvements.
@@ -161,7 +161,7 @@ Public security documentation is intentionally kept high-level. Detailed impleme
 
 ## Dependency And Runtime Verification
 
-Version `2.3.20` is a visual update to the browser interface. It does not change the browser's security mechanisms.
+Version `2.3.24` updates the `plist` build dependency to `5.2.2` to address a security advisory. The toolbar and tab strip refresh does not change the browser's security mechanisms.
 
 The browser also keeps runtime trust-manifest checks for sensitive runtime files, including the main browser runtime and preload surfaces.
 
