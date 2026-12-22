@@ -2,7 +2,7 @@
 
 > **A privacy-focused Windows 11 browser with local-first data handling, isolated profiles, accessibility tools, local AI, built-in privacy protection, and practical everyday features.**
 
-[![Version](https://img.shields.io/badge/version-2.3.20-blue)](https://github.com/KernFerm/BubblesTheDev-WebBrowser/releases)
+[![Version](https://img.shields.io/badge/version-2.3.24-blue)](https://github.com/KernFerm/BubblesTheDev-WebBrowser/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2011-0078D6)](https://github.com/KernFerm/BubblesTheDev-WebBrowser/releases)
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Downloads](https://img.shields.io/github/downloads/KernFerm/BubblesTheDev-WebBrowser/total?label=downloads)](https://github.com/KernFerm/BubblesTheDev-WebBrowser/releases)
@@ -10,7 +10,7 @@
 
 ## Download
 
-**Current Version:** `2.3.20` (upcoming release)
+**Current Version:** `2.3.24`
 **Platform:** `Windows 11 x64`
 
 Download the latest release:
@@ -51,7 +51,7 @@ The goal is to keep browser data and sensitive features local by default whereve
 
 ## Interface
 
-Version `2.3.20` refreshes the look of the browser window. The change is visual only: it is implemented in the browser interface stylesheet and does not add browser functionality or change security, privacy, networking, or data handling.
+Version `2.3.24` refreshes the look of the browser window. The change is visual only: it is implemented in the browser interface stylesheet and does not add browser functionality or change security, privacy, networking, or data handling.
 
 - tab strip with rounded tab tops and an accent line on the active tab
 - line-style Back, Forward, Reload, and Home icons
@@ -396,11 +396,11 @@ Extension import supports:
 - scanning installed Opera profiles
 - manually selecting an extension `manifest.json` file
 
-## What's New In 2.3.20
+## What's New In 2.3.24
 
-Version `2.3.20` is an upcoming release focused on a visual refresh of the browser toolbar and tab strip. See the Interface section above and `release.md` for details.
+Version `2.3.24` includes the refreshed browser toolbar and tab strip and a security fix for a build dependency. See the Interface section above and `release.md` for details.
 
-Known visual limitations in `2.3.20`:
+Known visual limitations in `2.3.24`:
 
 - The Performance indicator has low text contrast in the Sky and Ocean themes.
 - In Focus mode, the dimmed page title is below the contrast threshold.
